@@ -1,0 +1,7 @@
+import {randomUUID} from 'node:crypto';
+import {env} from '../../../../lib/database';
+import {json,sameOrigin,adminUser} from '../../../../lib/auth';
+import {hashPassword,validEmail} from '../../../../lib/passwords';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+export async function GET(request:Request){try{if(!await adminUser(request))return json({error:'Acesso reservado ao administrador.'},403);return json({users:(await env.DB.prepare('SELECT id,email,name,role,active FROM app_users ORDER BY name').all()).results})}catch{return json({error:'Não foi possível carregar os usuários.'},503)}}
+export async function POST(request:Request){try{if(!sameOrigin(request))return json({error:'Origem inválida.'},403);if(!await adminUser(request))return json({error:'Acesso reservado ao administrador.'},403);const b=await request.json();if(!validEmail(b.email)||typeof b.name!=='string'||!b.name.trim()||b.name.length>80||!['admin','staff'].includes(b.role))return json({error:'Confira nome, e-mail e perfil.'},400);const hash=await hashPassword(b.password);const r=await env.DB.prepare('INSERT OR IGNORE INTO app_users(id,email,name,password_hash,role,created_at) VALUES(?,?,?,?,?,?)').bind(randomUUID(),b.email.trim().toLowerCase(),b.name.trim(),hash,b.role,new Date().toISOString()).run();return r.meta.changes?json({ok:true},201):json({error:'Este e-mail já está cadastrado.'},409)}catch{return json({error:'Não foi possível cadastrar. Use uma senha de 12 a 128 caracteres.'},400)}}

@@ -1,0 +1,1 @@
+ALTER TABLE `ze_lab_closings` ADD `origin` text DEFAULT 'ze' NOT NULL;

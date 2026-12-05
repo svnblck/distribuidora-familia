@@ -1,0 +1,22 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
+import {databaseClient,env} from '../lib/database';import {migrate} from '../scripts/migrate.mjs';
+import {POST as setup} from '../app/api/auth/setup/route';import {POST as login} from '../app/api/auth/login/route';import {POST as logout} from '../app/api/auth/logout/route';import {POST as addUser} from '../app/api/admin/users/route';import {GET as data} from '../app/api/data/route';import {GET as general} from '../app/api/general-report/route';import {POST as product} from '../app/api/quick-products/route';
+process.env.TURSO_DATABASE_URL='file::memory:';process.env.BOOTSTRAP_TOKEN='test-bootstrap-token-not-for-production';
+const origin='https://store.test';function req(path:string,body?:unknown,cookie='',requestOrigin=origin){return new Request(origin+path,{method:body?'POST':'GET',headers:{origin:requestOrigin,cookie,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})})}
+const cookie=(r:Response)=>r.headers.get('set-cookie')!.split(';')[0];
+test('primeiro acesso, APIs protegidas, perfis, CSRF, relatório integrado e logout',async()=>{await migrate(databaseClient());assert.equal((await data(req('/api/data'))).status,401);
+const details={token:process.env.BOOTSTRAP_TOKEN,email:'admin@example.test',name:'Admin fictício',password:'Senha-ficticia-segura-2026'};
+assert.equal((await setup(req('/api/auth/setup',{...details,token:'errado'}))).status,403);
+const first=await setup(req('/api/auth/setup',details));assert.equal(first.status,200);const adminCookie=cookie(first);
+assert.equal((await setup(req('/api/auth/setup',{...details,email:'second@example.test'}))).status,409);
+assert.equal((await login(req('/api/auth/login',{email:details.email,password:'errada'}))).status,401);
+const logged=await login(req('/api/auth/login',details));assert.equal(logged.status,200);
+const prices=await data(req('/api/data',undefined,adminCookie));assert.equal(prices.status,200);assert.ok((await prices.json()).products.length>100);
+const item={id:randomUUID(),name:'Produto fictício para teste',category:'Petiscos',price:499};assert.equal((await product(req('/api/quick-products',item,adminCookie,'https://evil.test'))).status,403);assert.equal((await product(req('/api/quick-products',item,adminCookie))).status,201);assert.equal((await product(req('/api/quick-products',item,adminCookie))).status,200);
+const report=await general(req('/api/general-report?start=2026-12-04&end=2026-12-04',undefined,adminCookie));assert.equal(report.status,200);
+const staff={email:'staff@example.test',name:'Equipe',password:'Senha-staff-ficticia-2026',role:'staff'};assert.equal((await addUser(req('/api/admin/users',staff,adminCookie))).status,201);
+const staffCookie=cookie(await login(req('/api/auth/login',staff)));assert.equal((await addUser(req('/api/admin/users',{...staff,email:'outro@example.test'},staffCookie))).status,403);
+const count=await env.DB.prepare('SELECT COUNT(*) AS n FROM app_users').first<{n:number}>();assert.equal(count?.n,2);
+assert.equal((await logout(req('/api/auth/logout',{},adminCookie))).status,200);assert.equal((await data(req('/api/data',undefined,adminCookie))).status,401);
+for(let i=0;i<8;i++)await login(req('/api/auth/login',{email:'unknown@example.test',password:'errada'}));assert.equal((await login(req('/api/auth/login',{email:'unknown@example.test',password:'errada'}))).status,429);
+});

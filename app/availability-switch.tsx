@@ -1,0 +1,2 @@
+'use client';
+export default function AvailabilitySwitch({checked,onChange,disabled,label}:{checked:boolean;onChange:()=>void;disabled?:boolean;label:string}){return <button type="button" role="switch" aria-checked={checked} aria-label={label} disabled={disabled} onClick={onChange} className={'availability-switch '+(checked?'on':'off')}><span className="switch-track"><span className="switch-thumb"/></span><span>{checked?'Disponível':'Indisponível'}</span></button>}

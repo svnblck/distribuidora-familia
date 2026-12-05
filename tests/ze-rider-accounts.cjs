@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path'),root=path.resolve(__dirname,'..'),ts=require(root+'/node_modules/typescript'),model={};
+new Function('exports',ts.transpileModule(fs.readFileSync(root+'/lib/ze-lab.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(model);
+const riders=[{id:'r1',name:'Márcio',defaultAccountId:'a2',active:true},{id:'r2',name:'Outro motoboy',active:false}],accounts=[{id:'a1',label:'Zé 1',active:false},{id:'a2',label:'Zé 2',active:true}];
+const base={mode:'delivery',riderId:'r1',accountId:'a1',status:'received',amount:1000};
+const entries=[base,{...base,accountId:'a2',amount:2000},{...base,riderId:'r2',amount:3000},{...base,accountId:null,amount:4000},{...base,status:'pending',amount:5000},{...base,status:'failed',amount:6000},{...base,status:'cancelled',amount:7000},{...base,mode:'pickup',riderId:null,amount:8000}];
+const pairs=model.zeRiderAccounts(entries,riders,accounts),p=pairs.find(r=>r.riderId==='r1'&&r.accountId==='a1');
+assert.equal(pairs.length,4);assert.equal(p.account,'Zé 1');assert.equal(p.count,4);assert.equal(p.received,1);assert.equal(p.total,1000);assert.equal(p.pending,1);assert.equal(p.failed,1);assert.equal(p.cancelled,1);
+assert.equal(pairs.find(r=>r.riderId==='r1'&&r.accountId==='a2').total,2000);assert.equal(pairs.find(r=>r.riderId==='r2').total,3000);assert.equal(pairs.find(r=>r.accountId===null).account,'Login não informado');
+assert.equal(pairs.reduce((n,r)=>n+r.total,0),10000);assert.equal(pairs.reduce((n,r)=>n+r.count,0),7);assert.equal(pairs.reduce((n,r)=>n+r.received,0),4);
+assert.deepEqual(model.zeRiderAccounts([],riders,accounts),[]);assert.equal(model.zeRiderAccounts([{...base,accountId:'missing'}],riders,accounts)[0].account,'Login não encontrado');
+console.log('PASS: motoboy com múltiplos logins, login compartilhado entre motoboys, contas inativas e sem login, padrão atual não reescreve histórico, valores OK sem pendentes/cancelados, retiradas excluídas, totais sem duplicidade.');

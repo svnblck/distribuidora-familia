@@ -1,0 +1,1 @@
+export function normalizeProductName(name:string){return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\blitrinho\b/g,'300ml').replace(/\blatao\b/g,'473ml').replace(/\blitrao\b/g,'1000ml').replace(/\b1\s*l\b/g,'1000ml').replace(/\b(\d+)\s*ml\b/g,'$1ml').replace(/\b(300|350|473)\b(?!ml)/g,'$1ml').replace(/[^a-z0-9]+/g,' ').trim()}

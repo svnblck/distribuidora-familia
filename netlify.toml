@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Next.js é detectado pelo Netlify; o adaptador OpenNext é instalado automaticamente.
+# Secrets devem ficar nas variáveis do projeto, nunca neste arquivo.
+# Não adicionar redirect /* -> /index.html: este é um sistema com APIs e SSR.

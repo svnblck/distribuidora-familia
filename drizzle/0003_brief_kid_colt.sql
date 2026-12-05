@@ -1,0 +1,1 @@
+ALTER TABLE `sales` ADD `kind` text DEFAULT 'test' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `pending_price` integer DEFAULT 0 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `ze_lab_riders` ADD `default_account_id` text;

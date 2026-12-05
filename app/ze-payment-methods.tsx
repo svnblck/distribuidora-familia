@@ -1,0 +1,19 @@
+'use client';
+import {apiFetch,readApiJson} from '../lib/api-client';
+import {useRef,useState} from 'react';
+import {Plus,CreditCard} from 'lucide-react';
+import {zePayments,type ZePayment} from '../lib/ze-lab';
+import {newSaleId} from '../lib/sales';
+import Modal from './ze-modal';
+export default function ZePaymentMethods({payments,onRefresh}:{payments:ZePayment[];onRefresh:()=>Promise<void>}){
+ const [editing,setEditing]=useState<ZePayment|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[uncertain,setUncertain]=useState(false);
+ const frozen=useRef<ZePayment|null>(null),lock=useRef(false);
+ function edit(payment?:ZePayment){if(lock.current)return;frozen.current=null;setError('');setUncertain(false);setEditing(payment?{...payment}:{id:newSaleId(),label:'',kind:'pix',active:true,revision:0})}
+ async function save(){if(!editing||lock.current)return;lock.current=true;setBusy(true);setError('');try{
+  if(!frozen.current)frozen.current={...editing};
+  const r=await apiFetch('/api/ze-lab',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'payment',...frozen.current})});const d=await readApiJson(r) as {error?:string};
+  if(!r.ok){if(r.status<500){frozen.current=null;setUncertain(false)}else setUncertain(true);throw Error(d.error||'Não foi possível salvar.')}
+  frozen.current=null;setEditing(null);setUncertain(false);await onRefresh();
+ }catch(e){if(frozen.current)setUncertain(true);setError(e instanceof TypeError?'Conexão interrompida. Tente novamente para confirmar o mesmo cadastro.':(e as Error).message)}finally{lock.current=false;setBusy(false)}}
+ return <><div className="ze-entry-head"><div><h2>Formas de pagamento</h2><p>Opções compartilhadas pelas entregas Zé, por fora e laboratório.</p></div><button className="primary" onClick={()=>edit()}><Plus size={18}/>Adicionar forma</button></div><p className="ze-compact-note">Renomeie ou desative sem apagar o histórico. O tipo de cálculo fica preservado; para outro tipo, crie uma nova forma.</p><div className="ze-riders">{payments.map(p=><article key={p.id}><CreditCard size={21}/><div><b>{p.label}</b><small>{zePayments.find(t=>t.id===p.kind)?.label} · {p.active?'Ativa':'Inativa · histórico preservado'}</small></div><button className="secondary small" onClick={()=>edit(p)}>Editar</button></article>)}</div>{editing&&<Modal title={editing.revision?'Editar forma de pagamento':'Nova forma de pagamento'} busy={busy} onClose={()=>{if(!lock.current)setEditing(null)}}><form onSubmit={e=>{e.preventDefault();save()}}><label>Nome exibido nos pedidos<input autoFocus required minLength={2} maxLength={60} disabled={busy||uncertain} value={editing.label} onChange={e=>setEditing({...editing,label:e.target.value})} placeholder="Ex.: Pix conta da loja"/></label><label>Tipo para os cálculos<select disabled={busy||uncertain||editing.revision>0} value={editing.kind} onChange={e=>setEditing({...editing,kind:e.target.value as ZePayment['kind']})}>{zePayments.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label><label>Disponibilidade<select disabled={busy||uncertain||editing.id==='unknown'} value={editing.active?'active':'inactive'} onChange={e=>setEditing({...editing,active:e.target.value==='active'})}><option value="active">Ativa · aparece nos novos pedidos</option><option value="inactive">Inativa · mantém o histórico</option></select></label><p className="ze-help">O tipo define se o valor entra em dinheiro, cartão, Pix da loja ou no aplicativo. Depois de criar, ele não muda para manter os relatórios consistentes.</p>{error&&<p className="inline-error" role="alert">{error}</p>}<div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={()=>setEditing(null)}>Voltar</button><button className="primary" disabled={busy}>{busy?'Salvando…':uncertain?'Confirmar cadastro':'Salvar'}</button></div></form></Modal>}</>;
+}

@@ -1,0 +1,712 @@
+[
+  {
+    "name": "Água com gás Nestlé Pureza Vital 510ml",
+    "category": "Águas e Gelo",
+    "source": "image(2).png",
+    "id": "ze-20261010-001",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Possível relação com “Água c/ gás” da tabela original; confirme marca, sabor e volume antes de manter dois cadastros."
+  },
+  {
+    "name": "Água com gás São Lourenço 1,26L",
+    "category": "Águas e Gelo",
+    "source": "image(2).png",
+    "id": "ze-20261010-002",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Possível relação com “Água c/ gás” da tabela original; confirme marca, sabor e volume antes de manter dois cadastros."
+  },
+  {
+    "name": "Água de coco Tial 1L",
+    "category": "Águas e Gelo",
+    "source": "image(2).png",
+    "id": "ze-20261010-003",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Água sem gás Nestlé Pureza Vital 1,5L",
+    "category": "Águas e Gelo",
+    "source": "image(2).png",
+    "id": "ze-20261010-004",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Possível relação com “Água s/ gás” da tabela original; confirme marca, sabor e volume antes de manter dois cadastros."
+  },
+  {
+    "name": "Albanos Life Lager Super Dry 600ml",
+    "category": "Cerveja Gelada",
+    "source": "image(3).png",
+    "id": "ze-20261010-005",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Albanos Pilsen 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(3).png",
+    "id": "ze-20261010-006",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Albanos Pilsen 600ml",
+    "category": "Cerveja Gelada",
+    "source": "image(3).png",
+    "id": "ze-20261010-007",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Albanos Session IPA 600ml",
+    "category": "Cerveja Gelada",
+    "source": "image(3).png",
+    "id": "ze-20261010-008",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Amendoim Japonês Elma Chips 145g",
+    "category": "Salgadinhos",
+    "source": "image(4).png",
+    "id": "ze-20261010-009",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Amendoim Japonês Elma Chips 45g",
+    "category": "Salgadinhos",
+    "source": "image(4).png",
+    "id": "ze-20261010-010",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Amendoim sem pele Elma Chips 100g",
+    "category": "Salgadinhos",
+    "source": "image(4).png",
+    "id": "ze-20261010-011",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Amendoim sem pele Elma Chips 40g",
+    "category": "Salgadinhos",
+    "source": "image(4).png",
+    "id": "ze-20261010-012",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Antarctica Pilsen 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(5).png",
+    "id": "ze-20261010-013",
+    "aliases": [
+      "Antarctica Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Antarctica Subzero 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(5).png",
+    "id": "ze-20261010-014",
+    "aliases": [
+      "Sub Zero"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Aperitivo Aperol 750ml",
+    "category": "Destilados",
+    "source": "image(5).png",
+    "id": "ze-20261010-015",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bala Halls Extra Forte 27g",
+    "category": "Sobremesas",
+    "source": "image(6).png",
+    "id": "ze-20261010-016",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bala Halls Menta 28g",
+    "category": "Sobremesas",
+    "source": "image(6).png",
+    "id": "ze-20261010-017",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bala Halls Morango 28g",
+    "category": "Sobremesas",
+    "source": "image(6).png",
+    "id": "ze-20261010-018",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Batata Lay’s Clássica 62g",
+    "category": "Salgadinhos",
+    "source": "image(7).png",
+    "id": "ze-20261010-019",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Batata Lay’s Queijo Camembert Francês FIFA 62g",
+    "category": "Salgadinhos",
+    "source": "image(7).png",
+    "id": "ze-20261010-020",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Batata Ruffles Original 32g",
+    "category": "Salgadinhos",
+    "source": "image(7).png",
+    "id": "ze-20261010-021",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Baton Chocolate ao Leite 16g",
+    "category": "Chocolates",
+    "source": "image(7).png",
+    "id": "ze-20261010-022",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Beats Green Mix 269ml lata",
+    "category": "Drinks Prontos",
+    "source": "image(8).png",
+    "id": "ze-20261010-023",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Beats GT 269ml lata",
+    "category": "Drinks Prontos",
+    "source": "image(8).png",
+    "id": "ze-20261010-024",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Beats Red Mix 269ml lata",
+    "category": "Drinks Prontos",
+    "source": "image(8).png",
+    "id": "ze-20261010-025",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Beats Senses 269ml lata",
+    "category": "Drinks Prontos",
+    "source": "image(8).png",
+    "id": "ze-20261010-026",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Beats Senses 269ml long neck",
+    "category": "Drinks Prontos",
+    "source": "image(9).png",
+    "id": "ze-20261010-027",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Beats Tropical 269ml lata",
+    "category": "Drinks Prontos",
+    "source": "image(9).png",
+    "id": "ze-20261010-028",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. A tabela original tem Beats genérico; confirme o sabor e a embalagem de cada cadastro."
+  },
+  {
+    "name": "Bis Branco 100,8g",
+    "category": "Chocolates",
+    "source": "image(9).png",
+    "id": "ze-20261010-029",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Biscoito Mini Oreo Original 35g",
+    "category": "Mercadinho",
+    "source": "image(9).png",
+    "id": "ze-20261010-030",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Biscoito Passatempo Recheado Morango 130g",
+    "category": "Mercadinho",
+    "source": "image(10).png",
+    "id": "ze-20261010-031",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bis Xtra ao Leite 45g",
+    "category": "Chocolates",
+    "source": "image(10).png",
+    "id": "ze-20261010-032",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bombom Serenata de Amor Garoto 19g",
+    "category": "Chocolates",
+    "source": "image(10).png",
+    "id": "ze-20261010-033",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bombom Sonho de Valsa 20g",
+    "category": "Chocolates",
+    "source": "image(10).png",
+    "id": "ze-20261010-034",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Bohemia 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(10).png",
+    "id": "ze-20261010-035",
+    "aliases": [
+      "Bohemia Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brahma 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(10).png",
+    "id": "ze-20261010-036",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brahma 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(10).png",
+    "id": "ze-20261010-037",
+    "aliases": [
+      "Brahma Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brahma 600ml — apenas o líquido",
+    "category": "Cerveja Gelada",
+    "source": "image(10).png",
+    "id": "ze-20261010-038",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Preço apenas do líquido; verificar a necessidade de troca de vasilhame."
+  },
+  {
+    "name": "Brahma Duplo Malte 300ml — apenas o líquido",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-039",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Preço apenas do líquido; verificar a necessidade de troca de vasilhame."
+  },
+  {
+    "name": "Brahma Duplo Malte 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-040",
+    "aliases": [
+      "Duplo Malte 350"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brahma Duplo Malte 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-041",
+    "aliases": [
+      "Duplo Malte Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brahma Malzbier 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-042",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Budweiser 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-043",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Budweiser 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-044",
+    "aliases": [
+      "Budweiser Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Brutal Fruit Spritzer 269ml",
+    "category": "Drinks Prontos",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-045",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Possível relação com “Brutal Lata” da tabela original; confirme marca, sabor e volume antes de manter dois cadastros."
+  },
+  {
+    "name": "Cachaça 51 965ml",
+    "category": "Destilados",
+    "source": "image(20261010-171431).png",
+    "id": "ze-20261010-046",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Cabaré Amburana 700ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-047",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Cabaré Extra Premium 700ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-048",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Cabaré Ouro 700ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-049",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Cabaré Prata 700ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-050",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Paratudo 900ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-051",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Ypióca Ouro 965ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-052",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cachaça Ypióca Prata 965ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-053",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Canelinha da Rocha 900ml",
+    "category": "Destilados",
+    "source": "image(20261010-171445).png",
+    "id": "ze-20261010-054",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Carvão 3kg",
+    "category": "Churrasco",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-055",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cebolitos 91g",
+    "category": "Salgadinhos",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-056",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cheetos Onda Requeijão 37g",
+    "category": "Salgadinhos",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-057",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cerveja Broedem Low Carb 600ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-058",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cerveja Broedem Pilsen Puro Malte 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-059",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cerveja Corona Extra 330ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-060",
+    "aliases": [
+      "Corona Long Neck"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cerveja Coronita 210ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-061",
+    "aliases": [
+      "Coronita"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Talento Amêndoas e Passas 85g",
+    "category": "Chocolates",
+    "source": "image(20261010-171505).png",
+    "id": "ze-20261010-062",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Kit Kat ao Leite 41,5g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-063",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Bis Lacta Oreo 100g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-064",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. As imagens mostram Bis Oreo 100g e 100,8g; confirmar se são duas apresentações ou o mesmo produto antes de liberar ambos."
+  },
+  {
+    "name": "Chocolate Bis Oreo Lacta 100,8g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-065",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. As imagens mostram Bis Oreo 100g e 100,8g; confirmar se são duas apresentações ou o mesmo produto antes de liberar ambos."
+  },
+  {
+    "name": "Chocolate Lacta ao Leite 80g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-066",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Lacta Caixa de Variedades Favoritos 250g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-067",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Trento ao Leite 29g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-068",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Trento Avelã 29g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-069",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Chocolate Trento Dark 29g",
+    "category": "Chocolates",
+    "source": "image(20261010-171515).png",
+    "id": "ze-20261010-070",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Conhaque Presidente 900ml",
+    "category": "Destilados",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-071",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Copo plástico unitário 700ml",
+    "category": "Conveniência",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-072",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Corona 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-073",
+    "aliases": [
+      "Corona 350"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Corona 473ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-074",
+    "aliases": [
+      "Corona Latão"
+    ],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Corona Cero Sunbrew 350ml",
+    "category": "Cerveja Gelada",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-075",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Creme de leite Nestlé 200g",
+    "category": "Mercadinho",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-076",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Cup Noodles Galinha Caipira Nissin Miojo 69g",
+    "category": "Mercadinho",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-077",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Doritos Flamin Hot Dinamita 60g",
+    "category": "Salgadinhos",
+    "source": "image(20261010-171526).png",
+    "id": "ze-20261010-078",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Doritos Queijo Nacho 120g",
+    "category": "Salgadinhos",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-079",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Doritos Queijo Nacho 37g",
+    "category": "Salgadinhos",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-080",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Energético Baly Frutas Tropicais 2L",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-081",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Energético Baly Melancia 2L",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-082",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Energético Red Bull Energy Drink 250ml",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-083",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai. Possível relação com “Red Bull” da tabela original; confirme marca, sabor e volume antes de manter dois cadastros."
+  },
+  {
+    "name": "Energético Red Bull Melancia 250ml",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-084",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Energético Red Bull Sugarfree 250ml",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-085",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  },
+  {
+    "name": "Energético Red Bull Tropical Edition 250ml",
+    "category": "Refri e Energ",
+    "source": "image(20261010-171538).png",
+    "id": "ze-20261010-086",
+    "aliases": [],
+    "notes": "Produto ativo no Zé informado nas imagens de 10/10/2026. Confirmar preço da loja com seu pai."
+  }
+]

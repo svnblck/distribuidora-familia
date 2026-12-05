@@ -1,0 +1,522 @@
+[
+  {
+    "id": "pdf-01",
+    "name": "Amstel Latão",
+    "category": "Cervejas",
+    "price": 600,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-02",
+    "name": "Heineken Zero 350",
+    "category": "Cervejas",
+    "price": 700,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-03",
+    "name": "Amstel Ultra Long Neck",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-04",
+    "name": "Ice 51",
+    "category": "Bebidas prontas",
+    "price": 800,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-05",
+    "name": "Amstel Vibes",
+    "category": "Bebidas prontas",
+    "price": 750,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-06",
+    "name": "Mascate 362",
+    "category": "Destilados",
+    "price": 1400,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-07",
+    "name": "Antarctica Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-08",
+    "name": "Michelob 350",
+    "category": "Cervejas",
+    "price": 600,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-09",
+    "name": "Água c/ gás",
+    "category": "Não alcoólicos",
+    "price": 400,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-10",
+    "name": "Michelob Long Neck",
+    "category": "Cervejas",
+    "price": 750,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-11",
+    "name": "Água s/ gás",
+    "category": "Não alcoólicos",
+    "price": 300,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-12",
+    "name": "Original Latão",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-13",
+    "name": "Beats Lata",
+    "category": "Bebidas prontas",
+    "price": 750,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-14",
+    "name": "Pepsi",
+    "category": "Não alcoólicos",
+    "price": 1000,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-15",
+    "name": "Beats Long Neck",
+    "category": "Bebidas prontas",
+    "price": 900,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-16",
+    "name": "Petra Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-17",
+    "name": "BG Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-18",
+    "name": "Pure Gold Latão",
+    "category": "Cervejas",
+    "price": 800,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-19",
+    "name": "Bohemia Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-20",
+    "name": "Red Bull",
+    "category": "Energéticos",
+    "price": 1100,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-21",
+    "name": "Brahma Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-22",
+    "name": "Refri 1Lt",
+    "category": "Não alcoólicos",
+    "price": 600,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-23",
+    "name": "Brahma Zero 350",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-24",
+    "name": "Refri 200ml",
+    "category": "Não alcoólicos",
+    "price": 250,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-25",
+    "name": "Brutal",
+    "category": "Bebidas prontas",
+    "price": 1000,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-26",
+    "name": "Refri Lata",
+    "category": "Não alcoólicos",
+    "price": 400,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-27",
+    "name": "Brutal Lata",
+    "category": "Bebidas prontas",
+    "price": 800,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-28",
+    "name": "Skol Latão",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-29",
+    "name": "Budweiser Latão",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-30",
+    "name": "Skol Zero",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-31",
+    "name": "Budweiser Long Neck",
+    "category": "Cervejas",
+    "price": 750,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-32",
+    "name": "Smirnoff",
+    "category": "Destilados",
+    "price": 1000,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-33",
+    "name": "Budweiser Zero",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-34",
+    "name": "Soda",
+    "category": "Não alcoólicos",
+    "price": 1000,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-35",
+    "name": "Coca Cola 2L",
+    "category": "Não alcoólicos",
+    "price": 1300,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-36",
+    "name": "Spaten 350",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-37",
+    "name": "Coca Cola Retornável",
+    "category": "Não alcoólicos",
+    "price": 900,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-38",
+    "name": "Spaten Latão",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-39",
+    "name": "Corona 350",
+    "category": "Cervejas",
+    "price": 700,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-40",
+    "name": "Stella (Long Neck)",
+    "category": "Cervejas",
+    "price": 750,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-41",
+    "name": "Corona Latão",
+    "category": "Cervejas",
+    "price": 800,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-42",
+    "name": "Stella 350",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-43",
+    "name": "Corona Long Neck",
+    "category": "Cervejas",
+    "price": 850,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-44",
+    "name": "Stella Latão",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-45",
+    "name": "Coronita",
+    "category": "Cervejas",
+    "price": 700,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-46",
+    "name": "Sub Zero",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-47",
+    "name": "Duplo Malte 350",
+    "category": "Cervejas",
+    "price": 550,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-48",
+    "name": "Suco 250ml",
+    "category": "Não alcoólicos",
+    "price": 450,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-49",
+    "name": "Duplo Malte Latão",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-50",
+    "name": "Suco Prats",
+    "category": "Não alcoólicos",
+    "price": 1500,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-51",
+    "name": "Flying Fish 350",
+    "category": "Cervejas",
+    "price": 650,
+    "notes": "Confira a categoria e a apresentação; o PDF não detalha este produto.",
+    "review": true,
+    "active": true,
+    "revision": 1
+  },
+  {
+    "id": "pdf-52",
+    "name": "Sukita",
+    "category": "Não alcoólicos",
+    "price": 900,
+    "notes": "",
+    "review": false,
+    "active": true,
+    "revision": 1
+  }
+]

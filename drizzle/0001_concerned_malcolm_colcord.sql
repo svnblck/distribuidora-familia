@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `ze_price` integer;

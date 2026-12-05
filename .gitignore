@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.db
+*.db-*
+backups/
+*.tsbuildinfo
+.vercel/
+/Chave-Backup-Distribuidora.txt
+/Dados-*.encrypted.json
+
+.netlify/
