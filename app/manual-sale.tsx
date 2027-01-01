@@ -7,8 +7,8 @@ import {parseMoney} from '../lib/freight';
 
 const money=(n:number)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n/100);
 const payments=['Dinheiro','Pix','Cartão de débito','Cartão de crédito'];
-export default function ManualSale({active,blocked,onRecorded}:{active:boolean;blocked:boolean;onRecorded:()=>void}){
- const [open,setOpen]=useState(false),[value,setValue]=useState(''),[description,setDescription]=useState(''),[payment,setPayment]=useState('Dinheiro'),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+export default function ManualSale({active,blocked,onRecorded}:{active:boolean;blocked:boolean;onRecorded:(sale:TrialSale)=>void}){
+ const [open,setOpen]=useState(false),[value,setValue]=useState(''),[description,setDescription]=useState(''),[payment,setPayment]=useState('Dinheiro'),[saving,setSaving]=useState(false),[error,setError]=useState('');
  const pending=useRef<{id:string;payload:string}|null>(null);
  let cents:number|null=null;try{cents=parseMoney(value)}catch{}
  async function save(){
@@ -21,14 +21,13 @@ export default function ManualSale({active,blocked,onRecorded}:{active:boolean;b
    const d=await readApiJson(r) as {sale?:TrialSale;error?:string};
    if(!r.ok){if(r.status<500)pending.current=null;throw Error(d.error||'Não foi possível registrar a venda.');}
    if(!d.sale)throw Error('Não foi possível confirmar o registro.');
-   setNotice('Venda avulsa registrada: '+money(d.sale.total));setValue('');setDescription('');setPayment('Dinheiro');pending.current=null;setOpen(false);onRecorded();
+   setValue('');setDescription('');setPayment('Dinheiro');pending.current=null;setOpen(false);onRecorded(d.sale);
   }catch(e){setError((e as Error).message+' Confira o histórico antes de tentar novamente.');}
   finally{setSaving(false)}
  }
  return <section className="panel manual-sale-panel">
   <div className="panel-title"><div><span className="eyebrow">REGISTRO RÁPIDO</span><h2>Venda somente por valor</h2></div><button className="primary" disabled={!active||blocked} onClick={()=>{setOpen(true);setError('')}}><Plus size={17}/>Registrar valor</button></div>
   <p>Para quando estiver na correria: registre o total sem procurar ou selecionar produtos. O estoque não é alterado.</p>
-  {notice&&<div className="sale-action-notice" role="status">{notice}<button className="text-btn" onClick={()=>setNotice('')}>Fechar</button></div>}
   {open&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget&&!saving)setOpen(false)}}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="manual-sale-title">
    <div className="modal-head"><div><span className="eyebrow">VENDA AVULSA</span><h2 id="manual-sale-title">Registrar somente o valor</h2></div><button className="icon-btn" disabled={saving} onClick={()=>setOpen(false)} aria-label="Fechar"><X size={20}/></button></div>
    <form onSubmit={e=>{e.preventDefault();save()}}>

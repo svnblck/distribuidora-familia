@@ -1,8 +1,8 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
 import {databaseClient,env} from '../lib/database';import {migrate} from '../scripts/migrate.mjs';
-import {POST as setup} from '../app/api/auth/setup/route';import {POST as login} from '../app/api/auth/login/route';import {POST as logout} from '../app/api/auth/logout/route';import {POST as addUser} from '../app/api/admin/users/route';import {GET as data} from '../app/api/data/route';import {GET as general} from '../app/api/general-report/route';import {POST as product} from '../app/api/quick-products/route';
+import {POST as setup} from '../app/api/auth/setup/route';import {POST as login} from '../app/api/auth/login/route';import {POST as logout} from '../app/api/auth/logout/route';import {POST as addUser} from '../app/api/admin/users/route';import {GET as data} from '../app/api/data/route';import {GET as general} from '../app/api/general-report/route';import {POST as product} from '../app/api/quick-products/route';import {POST as createSale,PATCH as patchSale} from '../app/api/sales/route';
 process.env.TURSO_DATABASE_URL='file::memory:';process.env.BOOTSTRAP_TOKEN='test-bootstrap-token-not-for-production';
-const origin='https://store.test';function req(path:string,body?:unknown,cookie='',requestOrigin=origin){return new Request(origin+path,{method:body?'POST':'GET',headers:{origin:requestOrigin,cookie,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})})}
+const origin='https://store.test';function req(path:string,body?:unknown,cookie='',requestOrigin=origin,method?:string){return new Request(origin+path,{method:method||(body?'POST':'GET'),headers:{origin:requestOrigin,cookie,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})})}
 const cookie=(r:Response)=>r.headers.get('set-cookie')!.split(';')[0];
 test('primeiro acesso, APIs protegidas, perfis, CSRF, relatório integrado e logout',async()=>{await migrate(databaseClient());assert.equal((await data(req('/api/data'))).status,401);
 const details={token:process.env.BOOTSTRAP_TOKEN,email:'admin@example.test',name:'Admin fictício',password:'Senha-ficticia-segura-2026'};
@@ -13,6 +13,12 @@ assert.equal((await login(req('/api/auth/login',{email:details.email,password:'e
 const logged=await login(req('/api/auth/login',details));assert.equal(logged.status,200);
 const prices=await data(req('/api/data',undefined,adminCookie));assert.equal(prices.status,200);assert.ok((await prices.json()).products.length>100);
 const item={id:randomUUID(),name:'Produto fictício para teste',category:'Petiscos',price:499};assert.equal((await product(req('/api/quick-products',item,adminCookie,'https://evil.test'))).status,403);assert.equal((await product(req('/api/quick-products',item,adminCookie))).status,201);assert.equal((await product(req('/api/quick-products',item,adminCookie))).status,200);
+const manualId=randomUUID();
+const manualPayload={id:manualId,kind:'sale',manualAmount:4250,label:'Venda avulsa',items:[],payment:'Dinheiro',received:null,delivery:{mode:'pickup',zone:'',km:null,revision:0},notes:'Balcão'};
+const manualRes=await createSale(req('/api/sales',manualPayload,adminCookie));assert.equal(manualRes.status,201);
+const manualBody=await manualRes.json();assert.equal(manualBody.sale.total,4250);assert.equal(manualBody.sale.items.length,0);assert.equal(manualBody.sale.printPending,false);assert.equal(manualBody.sale.delivery,'Venda avulsa · sem produtos');
+const manualRetry=await createSale(req('/api/sales',manualPayload,adminCookie));assert.equal(manualRetry.status,200);assert.equal((await manualRetry.json()).reused,true);
+const manualEdit=await patchSale(req('/api/sales',{id:manualId,kind:'sale',action:'edit',revision:1,amount:5000,addedItems:[],payment:'Pix',received:null,notes:'Atualizada'},adminCookie,origin,'PATCH'));assert.equal(manualEdit.status,200);assert.equal((await manualEdit.json()).sale.total,5000);
 const report=await general(req('/api/general-report?start=2026-12-04&end=2026-12-04',undefined,adminCookie));assert.equal(report.status,200);
 const staff={email:'staff@example.test',name:'Equipe',password:'Senha-staff-ficticia-2026',role:'staff'};assert.equal((await addUser(req('/api/admin/users',staff,adminCookie))).status,201);
 const staffCookie=cookie(await login(req('/api/auth/login',staff)));assert.equal((await addUser(req('/api/admin/users',{...staff,email:'outro@example.test'},staffCookie))).status,403);
