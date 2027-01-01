@@ -84,6 +84,12 @@ async function handlePATCH(request:Request){
   const currentItems=JSON.parse(String(current.items||'[]')) as SaleItem[];
   const manualRecord=String(current.delivery||'').startsWith('Venda avulsa');
   if((body.amount!==undefined||added.length)&&!manualRecord)return json({error:'A inclusão de produtos está disponível para vendas avulsas.'},400);
+  if(manualRecord&&Number(current.revision)===body.revision!+1){
+   const itemsTotal=currentItems.reduce((sum,item)=>sum+item.lineTotal,0),expectedBase=body.amount??Number(current.subtotal)-itemsTotal,expectedSubtotal=expectedBase+itemsTotal,expectedTotal=expectedSubtotal-Number(current.discount||0)+Number(current.freight||0);
+   const alreadyAdded=!added.length||currentItems.length>=added.length&&currentItems.slice(-added.length).every((item,index)=>item.id===added[index].id&&item.quantity===added[index].quantity);
+   const expectedReceived=body.payment==='Dinheiro'?body.received!:null;
+   if(alreadyAdded&&Number(current.subtotal)===expectedSubtotal&&Number(current.total)===expectedTotal&&current.payment===body.payment&&current.received===expectedReceived&&current.notes===body.notes)return json({sale:decode(current),reused:true});
+  }
   if(body.amount!==undefined&&!manualRecord)return json({error:'O valor só pode ser alterado em vendas avulsas.'},400);
   let appended:SaleItem[]=[];
   if(added.length){
