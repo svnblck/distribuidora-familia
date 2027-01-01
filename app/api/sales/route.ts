@@ -73,27 +73,38 @@ async function handlePOST(request:Request){
 
 async function handlePATCH(request:Request){
  if(request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Origem inválida.'},403);
- try{const body=await request.json() as {id:string;action:string;kind?:string;revision?:number;payment?:string;received?:number|null;amount?:number;notes?:string};
+ try{const body=await request.json() as {id:string;action:string;kind?:string;revision?:number;payment?:string;received?:number|null;amount?:number;addedItems?:{id:string;quantity:number}[];notes?:string};
  if(!body||typeof body.id!=='string'||! /^[a-f0-9-]{36}$/.test(body.id)||!['cancel','delete','edit'].includes(body.action)||body.kind!==undefined&&!['sale','test'].includes(body.kind))return json({error:'Escolha uma venda e uma ação válida.'},400);
  const d=db(),now=new Date().toISOString();
  if(body.kind!==undefined){const row=await d.prepare('SELECT kind FROM sales WHERE id=?').bind(body.id).first();if(!row||row.kind!==body.kind)return json({error:'Venda não encontrada nesta área.'},404)}
  if(body.action==='edit'){
-  if(!['sale','test'].includes(body.kind||'')||!Number.isSafeInteger(body.revision)||Number(body.revision)<1||!['Dinheiro','Pix','Cartão de débito','Cartão de crédito'].includes(body.payment||'')||!(body.received===null||Number.isSafeInteger(body.received)&&Number(body.received)>=0&&Number(body.received)<=100000000)||typeof body.notes!=='string'||body.notes.length>500||(body.amount!==undefined&&(!Number.isSafeInteger(body.amount)||body.amount<=0||body.amount>100000000)))return json({error:'Confira o valor, pagamento e observação da venda.'},400);
+  const added=body.addedItems??[];
+  if(!['sale','test'].includes(body.kind||'')||!Number.isSafeInteger(body.revision)||Number(body.revision)<1||!['Dinheiro','Pix','Cartão de débito','Cartão de crédito'].includes(body.payment||'')||!(body.received===null||Number.isSafeInteger(body.received)&&Number(body.received)>=0&&Number(body.received)<=100000000)||typeof body.notes!=='string'||body.notes.length>500||(body.amount!==undefined&&(!Number.isSafeInteger(body.amount)||body.amount<=0||body.amount>100000000))||!Array.isArray(added)||added.length>100||!added.every(i=>i&&typeof i.id==='string'&&/^[a-f0-9-]{36}$/.test(i.id)&&Number.isInteger(i.quantity)&&i.quantity>=1&&i.quantity<=9999)||new Set(added.map(i=>i.id)).size!==added.length)return json({error:'Confira o valor, pagamento, observação e produtos adicionados.'},400);
   const current=await d.prepare('SELECT * FROM sales WHERE id=? AND kind=? AND deleted_at IS NULL').bind(body.id,body.kind!).first();if(!current)return json({error:'Venda não encontrada nesta área.'},404);if(current.cancelled_at)return json({error:'Vendas canceladas não podem ser editadas.'},409);
-  const manualRecord=JSON.parse(String(current.items||'[]')).length===0;
+  const currentItems=JSON.parse(String(current.items||'[]')) as SaleItem[];
+  const manualRecord=String(current.delivery||'').startsWith('Venda avulsa');
+  if((body.amount!==undefined||added.length)&&!manualRecord)return json({error:'A inclusão de produtos está disponível para vendas avulsas.'},400);
   if(body.amount!==undefined&&!manualRecord)return json({error:'O valor só pode ser alterado em vendas avulsas.'},400);
-  const subtotal=body.amount??Number(current.subtotal),total=subtotal-Number(current.discount||0)+Number(current.freight||0);
-  if(!Number.isSafeInteger(total)||total<=0||total>100000000)return json({error:'Informe um valor final válido.'},400);
+  let appended:SaleItem[]=[];
+  if(added.length){
+   const rows=await d.prepare('SELECT id,name,category,price,active,pending_price FROM products WHERE id IN ('+added.map(()=>'?').join(',')+')').bind(...added.map(i=>i.id)).all<{id:string;name:string;category:string;price:number;active:number;pending_price:number}>();
+   if(rows.results.length!==added.length)return json({error:'Um dos produtos não foi encontrado. Atualize o cadastro e tente novamente.'},409);
+   for(const line of added){const p=rows.results.find(p=>p.id===line.id);if(!p||!p.active||p.pending_price||!Number.isSafeInteger(p.price)||p.price<=0)return json({error:'Um produto está indisponível ou sem preço. Atualize o cadastro antes de adicionar.'},409);if(currentItems.filter(i=>i.id===p.id).reduce((sum,i)=>sum+i.quantity,0)+line.quantity>9999)return json({error:'Limite de 9999 unidades por produto.'},400);appended.push({id:p.id,name:p.name,category:p.category,quantity:line.quantity,price:p.price,lineTotal:line.quantity*p.price,packSize:1,packCount:line.quantity})}
+  }
+  const existingItemsTotal=currentItems.reduce((sum,item)=>sum+item.lineTotal,0),baseAmount=manualRecord?(body.amount??Number(current.subtotal)-existingItemsTotal):Number(current.subtotal);
+  const updatedItems=[...currentItems,...appended],subtotal=manualRecord?baseAmount+updatedItems.reduce((sum,item)=>sum+item.lineTotal,0):Number(current.subtotal);
+  const total=subtotal-Number(current.discount||0)+Number(current.freight||0);
+  if(!Number.isSafeInteger(subtotal)||subtotal<=0||subtotal>100000000||!Number.isSafeInteger(total)||total<=0||total>100000000)return json({error:'O total da venda excede o limite permitido.'},400);
   const received=body.payment==='Dinheiro'?body.received!:null;
   if(received!==null&&received<total)return json({error:'O valor recebido é menor que o total da venda.'},400);
-  const equal=current.payment===body.payment&&current.received===received&&current.notes===body.notes&&Number(current.subtotal)===subtotal&&Number(current.total)===total;
+  const equal=current.payment===body.payment&&current.received===received&&current.notes===body.notes&&Number(current.subtotal)===subtotal&&Number(current.total)===total&&JSON.stringify(currentItems)===JSON.stringify(updatedItems);
   if(Number(current.revision)!==body.revision){if(Number(current.revision)===body.revision!+1&&equal)return json({sale:decode(current),reused:true});return json({error:'Esta venda foi alterada em outro atendimento. Atualize o histórico e abra a edição novamente.'},409)}
-  const result=await d.prepare('UPDATE sales SET subtotal=?,total=?,payment=?,received=?,notes=?,updated_at=?,revision=revision+1 WHERE id=? AND kind=? AND revision=? AND cancelled_at IS NULL AND deleted_at IS NULL').bind(subtotal,total,body.payment!,received,body.notes,now,body.id,body.kind!,body.revision!).run();
+  const delivery=manualRecord&&updatedItems.length?'Venda avulsa · com produtos':String(current.delivery||'');
+  const result=await d.prepare('UPDATE sales SET subtotal=?,total=?,items=?,delivery=?,payment=?,received=?,notes=?,updated_at=?,revision=revision+1 WHERE id=? AND kind=? AND revision=? AND cancelled_at IS NULL AND deleted_at IS NULL').bind(subtotal,total,JSON.stringify(updatedItems),delivery,body.payment!,received,body.notes,now,body.id,body.kind!,body.revision!).run();
   if(!result.meta.changes)return json({error:'Esta venda foi alterada, cancelada ou excluída. Atualize o histórico antes de editar.'},409);
   const updated=await d.prepare('SELECT * FROM sales WHERE id=? AND kind=? AND deleted_at IS NULL').bind(body.id,body.kind!).first();if(!updated)return json({error:'A venda foi excluída em outro atendimento. Atualize o histórico.'},409);return json({sale:decode(updated)});
  }
  if(body.action==='delete'){
-  // Retain the identifier so a delayed retry cannot recreate an excluded sale.
   const r=await d.prepare('UPDATE sales SET deleted_at=COALESCE(deleted_at,?) WHERE id=?').bind(now,body.id).run();
   if(!r.meta.changes)return json({error:'Venda não encontrada.'},404);return json({ok:true});
  }
@@ -104,7 +115,6 @@ async function handlePATCH(request:Request){
  return json({sale:decode(row)});
  }catch{return json({error:'Não foi possível concluir. Confira o histórico antes de tentar novamente.'},500)}
 }
-
 export const GET=withAuth(handleGET);
 export const POST=withAuth(handlePOST);
 export const PATCH=withAuth(handlePATCH);
