@@ -19,7 +19,7 @@ export default function ManualSale({active,blocked,onRecorded}:{active:boolean;b
    pending.current??={id:newSaleId(),payload:JSON.stringify(payload)};
    const r=await apiFetch('/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pending.current.id,...JSON.parse(pending.current.payload)})});
    const d=await readApiJson(r) as {sale?:TrialSale;error?:string};
-   if(!r.ok)throw Error(d.error||'Não foi possível registrar a venda.');
+   if(!r.ok){if(r.status<500)pending.current=null;throw Error(d.error||'Não foi possível registrar a venda.');}
    if(!d.sale)throw Error('Não foi possível confirmar o registro.');
    setNotice('Venda avulsa registrada: '+money(d.sale.total));setValue('');setDescription('');setPayment('Dinheiro');pending.current=null;setOpen(false);onRecorded();
   }catch(e){setError((e as Error).message+' Confira o histórico antes de tentar novamente.');}
